@@ -1,0 +1,45 @@
+# Traefik's native IngressRoute CRD
+# Notice how the syntax is cleaner and more explicit than standard Ingress
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-backend-prefix
+  namespace: demo-app
+spec:
+  stripPrefix:
+    prefixes:
+      - /backend
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-frontend-prefix
+  namespace: demo-app
+spec:
+  stripPrefix:
+    prefixes:
+      - /frontend
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: demo-app-ingressroute
+  namespace: demo-app
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`quote-app.localhost`) && PathPrefix(`/backend`)
+      kind: Rule
+      middlewares:
+        - name: strip-backend-prefix
+      services:
+        - name: backend-service
+          port: 3000
+    - match: Host(`quote-app.localhost`) && PathPrefix(`/frontend`)
+      kind: Rule
+      middlewares:
+        - name: strip-frontend-prefix
+      services:
+        - name: frontend-service
+          port: 80

@@ -3,7 +3,7 @@ resources:
   - ./postgres
   - ./app
   - ./pgadmin
-  - ./ingress/service.yaml
+  # - ./ingress/service.yaml
   # - pv.yaml
 
 patches:

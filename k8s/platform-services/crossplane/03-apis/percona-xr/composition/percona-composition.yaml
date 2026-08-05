@@ -22,12 +22,9 @@ spec:
                   - type: Value
                     key: xrd
                     value: kube-postgres
-            - type: Selector
-              selector:
-                matchLabels:
                   - type: FromCompositeFieldPath
                     key: environment
-                    valueFromFieldPath: spec.env
+                    valueFromFieldPath: spec.env              
     - step: patch-and-transform
       functionRef:
         name: function-patch-and-transform

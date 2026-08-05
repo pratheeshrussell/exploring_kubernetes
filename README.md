@@ -42,7 +42,8 @@ kubectl apply -k .
 ```
 
 ## Access the apps
-- Frontend: http://localhost:8080/frontend
-- Backend: http://localhost:8080/backend/api/quotes/random
+- Traefik dashboard: http://traefik.localhost:8001/dashboard/
+- Frontend: http://quote-app.localhost:8080/frontend/
+- Backend: http://quote-app.localhost:8080/backend/api/quotes/random
 - PgAdmin: http://localhost:8080/pgadmin
 

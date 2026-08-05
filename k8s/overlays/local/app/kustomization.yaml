@@ -6,4 +6,4 @@ resources:
   - namespace.yaml
   - ../../../base/backend
   - ../../../base/frontend
-  - ingress.yaml
+  - ingress-traefik.yaml
