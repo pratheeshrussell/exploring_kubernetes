@@ -1,0 +1,25 @@
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: "backend-restrict-post"
+  namespace: "demo-app"
+spec:
+  # 1. Target the policy to the backend pods
+  endpointSelector:
+    matchLabels:
+      app: backend
+      
+  # 2. Define Ingress (incoming) rules
+  ingress:
+  - toPorts:
+    - ports:
+      - port: "3000"     # The port your backend listens on
+        protocol: TCP
+      rules:
+        http:
+        - method: "GET"
+          headers:
+            - "Host: quote-app.localhost:8080"
+        - method: "GET"
+          headers:
+            - "Host: backend-service:3000"

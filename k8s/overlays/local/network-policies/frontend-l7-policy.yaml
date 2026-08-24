@@ -1,0 +1,41 @@
+apiVersion: "cilium.io/v2"
+kind: CiliumNetworkPolicy
+metadata:
+  name: "frontend-restrict-egress"
+  namespace: "demo-app"
+spec:
+  # 1. Target the policy to the backend pods
+  endpointSelector:
+    matchLabels:
+      app: frontend
+      
+  # 2. Define Egress (outgoing) rules
+  egress:
+    # Rule 1: Allow DNS resolution AND tell Cilium to inspect it (CRITICAL!)
+    - toEndpoints:
+        - matchLabels:
+            "k8s:io.kubernetes.pod.namespace": kube-system
+            "k8s:k8s-app": kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "*"
+    - toEndpoints:
+          - matchLabels:
+              app: backend
+      toPorts:
+          - ports:
+              - port: "3000"
+                protocol: TCP
+    # Rule 3: Allow outbound traffic to a specific external domain
+    - toFQDNs:
+        - matchName: "jsonplaceholder.typicode.com"
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+            - port: "80"
+              protocol: TCP

@@ -3,6 +3,7 @@ resources:
   - ./postgres
   - ./app
   - ./pgadmin
+  - ./network-policies
   # - ./ingress/service.yaml
   # - pv.yaml
 

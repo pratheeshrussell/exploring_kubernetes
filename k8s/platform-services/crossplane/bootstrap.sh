@@ -22,4 +22,7 @@ kubectl apply -k 02-infrastructure
 echo "🔗 Stage 3: Installing Custom APIs (XRDs and Compositions)..."
 kubectl apply -k 03-apis
 
+echo "🔗 Stage 4: Installing Hubble UI Ingress..."
+kubectl apply -k 04-ingress
+
 echo "✅ Bootstrap Complete!"

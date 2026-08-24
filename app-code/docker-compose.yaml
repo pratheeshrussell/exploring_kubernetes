@@ -1,15 +1,18 @@
+name: quotes-app
 services:
   frontend:
     image: quote-frontend
+    container_name: quote-frontend
     ports:
       - "8080:80"
     networks:
-      - app-network
+      - quotes-app-network
     depends_on:
       - backend
 
   backend:
     image: quote-backend
+    container_name: quote-backend
     ports:
       - "3000:3000"
     environment:
@@ -20,12 +23,13 @@ services:
       DB_PORT: 5432
       DB_TLS: false
     networks:
-      - app-network
+      - quotes-app-network
     depends_on:
       - db
 
   db:
     image: quote-postgres
+    container_name: quote-db
     volumes:
       - ./postgres_db:/var/lib/postgresql/data
     environment:
@@ -34,11 +38,12 @@ services:
     ports:
       - "5432:5432"
     networks:
-      - app-network
+      - quotes-app-network
 
 # volumes:
 #   postgres-data:
 
 networks:
-  app-network:
+  quotes-app-network:
+    name: quotes-app-network
     driver: bridge

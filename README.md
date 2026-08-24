@@ -17,6 +17,15 @@ cd k8s
 kind create cluster --config kind/config.yaml
 ```
 
+## Add cilium
+Since we have set disableDefaultCNI=true in kind/config.yaml we need to add cilium manually. This is required for the cluster to have a working CNI plugin.
+```sh
+helm repo add cilium https://helm.cilium.io/
+helm repo update
+
+helm install cilium cilium/cilium --version 1.20.0 --namespace=kube-system --set ipam.mode=kubernetes --set hubble.relay.enabled=true  --set hubble.ui.enabled=true --set operator.replicas=1
+```
+
 ## Load images
 
 ```sh

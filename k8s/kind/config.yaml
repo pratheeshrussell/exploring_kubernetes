@@ -14,3 +14,5 @@ nodes:
     extraMounts:
       - hostPath: ./cluster-data
         containerPath: /var/local-path-provisioner
+networking:
+  disableDefaultCNI: true
